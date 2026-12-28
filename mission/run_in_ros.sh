@@ -9,5 +9,5 @@ colcon build --base-paths /ws/ros --event-handlers console_cohesion+
 source install/setup.bash
 ros2 run claw_node claw_node &
 NODE=$!
+trap 'kill $NODE 2>/dev/null' EXIT
 python3 /ws/mission/fly.py /ws/recordings/flight.json
-kill $NODE

@@ -6,8 +6,10 @@ python3 fly.py recordings/flight.json
 import asyncio
 import json
 import math
+import os
 import sys
 import threading
+import traceback
 
 import rclpy
 from mavsdk_grpc import System
@@ -135,6 +137,7 @@ async def mission(path: str) -> None:
     rec.log("landed")
     for task in tasks:
         task.cancel()
+    os.makedirs(os.path.dirname(path) or ".", exist_ok=True)
     with open(path, "w") as out:
         json.dump({"source": "PX4 SITL with Gazebo", "pickup": PICKUP, "drop": DROP,
                    "events": rec.events, "samples": rec.samples}, out, separators=(",", ":"))  # fmt: skip
@@ -142,4 +145,12 @@ async def mission(path: str) -> None:
 
 
 if __name__ == "__main__":
-    asyncio.run(asyncio.wait_for(mission(sys.argv[1]), 240))
+    code = 0
+    try:
+        asyncio.run(asyncio.wait_for(mission(sys.argv[1]), 240))
+    except BaseException:
+        traceback.print_exc()
+        code = 1
+    sys.stdout.flush()
+    sys.stderr.flush()
+    os._exit(code)  # the ROS spin thread and MAVSDK server would otherwise keep the process alive
