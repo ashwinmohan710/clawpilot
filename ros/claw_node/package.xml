@@ -1,0 +1,12 @@
+<?xml version="1.0"?>
+<package format="3">
+  <name>claw_node</name>
+  <version>1.0.0</version>
+  <description>ROS 2 interface to the ClawPilot gripper controller.</description>
+  <maintainer email="248355657+ashwinmohan710@users.noreply.github.com">Ashwin Mohan</maintainer>
+  <license>MIT</license>
+  <buildtool_depend>ament_cmake</buildtool_depend>
+  <depend>rclcpp</depend>
+  <depend>std_msgs</depend>
+  <export><build_type>ament_cmake</build_type></export>
+</package>

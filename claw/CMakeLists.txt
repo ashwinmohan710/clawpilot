@@ -1,0 +1,8 @@
+cmake_minimum_required(VERSION 3.16)
+project(claw CXX)
+set(CMAKE_CXX_STANDARD 17)
+add_compile_options(-Wall -Wextra -Werror)
+add_library(claw SHARED claw.cpp c_api.cpp)
+add_executable(test_claw test_claw.cpp claw.cpp)
+enable_testing()
+add_test(NAME claw COMMAND test_claw)
