@@ -10,8 +10,8 @@ import sys
 import threading
 
 import rclpy
-from mavsdk import System
-from mavsdk.offboard import PositionNedYaw
+from mavsdk_grpc import System
+from mavsdk_grpc.offboard import PositionNedYaw
 from std_msgs.msg import Float32, String
 
 CRUISE = 3.0  # metres

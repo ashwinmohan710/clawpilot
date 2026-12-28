@@ -10,7 +10,7 @@ from fastapi.staticfiles import StaticFiles
 from clawpilot.controller import SCENARIOS, bench
 
 ROOT = Path(__file__).resolve().parents[1]
-RECORDING = ROOT / "recordings" / "flight.json"
+RECORDING = Path(os.environ.get("RECORDING", ROOT / "recordings" / "flight.json"))
 STATIC = Path(os.environ.get("STATIC_DIR", ROOT / "dashboard" / "dist"))
 
 app = FastAPI(title="ClawPilot")

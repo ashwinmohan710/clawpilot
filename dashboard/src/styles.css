@@ -1,0 +1,73 @@
+:root { --paper: #f3f4ef; --card: #fff; --ink: #1d2733; --muted: #66717c; --line: #d9dcd2; --red: #e2442f; --blue: #1f6feb; --green: #1d8a5b;
+  font-family: "IBM Plex Sans", system-ui, sans-serif; background: var(--paper); color: var(--ink); }
+* { box-sizing: border-box; }
+body { margin: 0; }
+h1, h2, p, dl, dd, ol, figure { margin: 0; padding: 0; }
+ol { list-style: none; }
+button, select { font: inherit; background: var(--card); color: var(--ink); border: 1px solid var(--line); border-radius: 3px; padding: 7px 12px; cursor: pointer; transition: border-color .15s, box-shadow .15s; }
+button:hover { border-color: var(--ink); box-shadow: 3px 3px 0 var(--line); }
+button.on { background: var(--ink); border-color: var(--ink); color: #fff; }
+:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+.top { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 20px; padding: 14px 24px; background: var(--card); border-bottom: 3px solid var(--ink); }
+h1 { font-size: 24px; letter-spacing: -0.02em; }
+h1 em { font-style: normal; color: var(--red); }
+h2 { font-size: 18px; }
+.top p, .bench header p { color: var(--muted); }
+main { max-width: 1340px; margin: 0 auto; padding: 18px 24px 40px; display: grid; gap: 26px; }
+.empty { padding: 40px; background: var(--card); border: 1px dashed var(--line); }
+.flight { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 14px; }
+.view { position: relative; min-width: 0; height: min(64vh, 640px); min-height: 340px; border: 1px solid var(--line); }
+.view canvas { display: block; width: 100%; height: 100%; touch-action: none; }
+.hud { position: absolute; left: 12px; top: 12px; background: rgb(255 255 255 / .92); border-left: 4px solid var(--blue); padding: 8px 14px; pointer-events: none; }
+.hud span { font-weight: 700; text-transform: capitalize; }
+.hud dl { display: flex; gap: 16px; margin-top: 4px; }
+.hud dt { font-size: 11px; color: var(--muted); }
+.hud dd, time, output { font-family: "IBM Plex Mono", monospace; font-size: 13px; }
+.follow { position: absolute; right: 12px; bottom: 12px; }
+aside { background: var(--card); border: 1px solid var(--line); padding: 12px; display: flex; flex-direction: column; gap: 8px; min-width: 0; height: min(64vh, 640px); min-height: 340px; }
+.state { font: 700 26px "IBM Plex Sans", sans-serif; letter-spacing: .04em; }
+.state.HOLDING { color: var(--green); }
+.state.CLOSING, .state.OPENING { color: var(--blue); }
+.state.FAULT { color: var(--red); }
+.claw { width: 100%; max-height: 170px; flex: none; }
+.claw .servo { fill: var(--ink); }
+.claw .horn { fill: var(--red); }
+.claw .box { fill: #c48a52; }
+.claw g path { fill: none; stroke: var(--ink); stroke-width: 11; stroke-linecap: round; stroke-linejoin: round; }
+.claw g circle { fill: var(--red); }
+.claw.FAULT g path { stroke: var(--red); }
+aside ol { overflow: auto; min-height: 0; }
+aside li button { width: 100%; text-align: left; border: 0; border-bottom: 1px solid var(--line); border-radius: 0; padding: 5px 2px; font-size: 13px; color: var(--muted); display: flex; gap: 10px; }
+aside li button.done { color: var(--ink); }
+aside time { min-width: 34px; }
+.scrub { grid-column: 1 / -1; display: flex; align-items: center; gap: 12px; }
+.scrub > button { min-width: 80px; }
+.track { position: relative; flex: 1; min-width: 0; }
+.track input { width: 100%; accent-color: var(--blue); margin: 0; }
+.track i { position: absolute; top: -4px; width: 2px; height: 8px; background: var(--red); pointer-events: none; }
+.scrub time { min-width: 56px; }
+.bench { display: grid; gap: 14px; background: var(--card); border: 1px solid var(--line); border-top: 4px solid var(--red); padding: 18px; }
+.tests { display: flex; flex-wrap: wrap; gap: 8px; }
+.rig { display: grid; grid-template-columns: 260px minmax(0, 1fr); gap: 20px; }
+.why { color: var(--red); font-weight: 600; min-height: 1.4em; }
+figure { display: grid; gap: 8px; min-width: 0; }
+figure svg { width: 100%; height: 220px; background: var(--paper); }
+.grid { stroke: var(--line); }
+polyline { fill: none; stroke-width: 2.5; vector-effect: non-scaling-stroke; }
+polyline.target { stroke: #9aa7b2; stroke-dasharray: 6 5; }
+polyline.command { stroke: var(--blue); }
+polyline.jaw { stroke: var(--red); }
+figcaption { display: flex; flex-wrap: wrap; gap: 16px; font-size: 13px; }
+figcaption span::before { content: ""; display: inline-block; width: 14px; height: 3px; margin-right: 6px; vertical-align: middle; background: #9aa7b2; }
+figcaption span.command::before { background: var(--blue); }
+figcaption span.jaw::before { background: var(--red); }
+label { display: grid; grid-template-columns: 1fr auto; font-size: 13px; }
+label input { grid-column: 1 / -1; accent-color: var(--red); }
+figure button { justify-self: start; }
+@media (max-width: 850px) {
+  main { padding: 12px; }
+  .flight, .rig { grid-template-columns: minmax(0, 1fr); }
+  .view { height: 380px; }
+  aside { height: auto; }
+  aside ol { max-height: 200px; }
+}
