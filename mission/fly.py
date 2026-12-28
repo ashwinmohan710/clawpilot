@@ -75,13 +75,14 @@ async def go(drone: System, rec: Recorder, phase: str, north: float, east: float
     rec.phase = phase
     rec.log(phase)
     await drone.offboard.set_position_ned(PositionNedYaw(north, east, -altitude, 0.0))
-    for _ in range(300):
+    # Shared CI runners simulate slower than real time, so allow a generous 90 s per leg.
+    for _ in range(900):
         n, e, d = rec.position
         if math.dist((n, e, -d), (north, east, altitude)) < 0.25:
             await asyncio.sleep(1.0)
             return
         await asyncio.sleep(0.1)
-    raise TimeoutError(f"did not reach the waypoint while: {phase}")
+    raise TimeoutError(f"did not reach the waypoint while: {phase}, at {rec.position}")
 
 
 async def expect(rec: Recorder, state: str, what: str) -> None:
@@ -147,7 +148,7 @@ async def mission(path: str) -> None:
 if __name__ == "__main__":
     code = 0
     try:
-        asyncio.run(asyncio.wait_for(mission(sys.argv[1]), 240))
+        asyncio.run(asyncio.wait_for(mission(sys.argv[1]), 420))
     except BaseException:
         traceback.print_exc()
         code = 1

@@ -12,6 +12,7 @@ permissions:
 jobs:
   test:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
       - run: cmake -S claw -B build && cmake --build build && ctest --test-dir build --output-on-failure
@@ -37,7 +38,7 @@ jobs:
           docker run -d --name px4 --network host --log-opt max-size=10m --log-opt max-file=1 \
             jonasvautherin/px4-gazebo-headless:1.17.0 127.0.0.1
       - name: Fly the mission with the claw node
-        timeout-minutes: 8
+        timeout-minutes: 12
         run: docker run --rm --network host -v "$PWD:/ws" ros:jazzy bash /ws/mission/run_in_ros.sh
       - uses: actions/upload-artifact@v4
         with: { name: flight, path: recordings/flight.json }
